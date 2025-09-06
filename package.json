@@ -17,6 +17,7 @@
     },
     "dependencies": {
         "@fortawesome/fontawesome-free": "^7.0.1",
+        "bootstrap": "^5.3.8",
         "chart.js": "^4.5.0",
         "mathjax-vue3": "^1.0.1",
         "pinia": "^3.0.3",

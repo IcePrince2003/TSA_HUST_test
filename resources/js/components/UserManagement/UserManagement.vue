@@ -1,9 +1,9 @@
 <template>
   <div class="user-manager">
-    <h2>Quản lý người dùng</h2>
+    <h2 style="text-align: center;">Quản lý người dùng</h2>
 
     <!-- Nút bật/tắt form -->
-    <button @click="toggleForm">{{ showForm ? 'Đóng' : 'Thêm người dùng' }}</button>
+    <button class="btn-add" @click="toggleForm"> <i class="fa-solid fa-plus" v-if="!showForm"></i> {{ showForm ? 'Đóng' : 'Thêm người dùng' }}</button>
 
     <!-- Bảng người dùng -->
     <table class="user-table">
@@ -11,8 +11,6 @@
         <tr>
           <th>Họ tên</th>
           <th>Email</th>
-          <th>Tài khoản</th>
-          <th>Mật khẩu</th>
           <th>Hành động</th>
         </tr>
       </thead>
@@ -20,11 +18,9 @@
         <tr v-for="user in users" :key="user.id">
           <td>{{ user.name }}</td>
           <td>{{ user.email }}</td>
-          <td>{{ user.username }}</td>
-          <td>••••••</td>
           <td>
-            <button @click="editUser(user)">✏️</button>
-            <button @click="deleteUser(user.id)">🗑️</button>
+            <button class="btn-edit" @click="editUser(user)"> <i class="fa-solid fa-pen-to-square"></i> Chỉnh sửa</button>
+            <button class="btn-delete" @click="deleteUser(user.id)"><i class="fa-solid fa-trash"></i> Xóa</button>
           </td>
         </tr>
       </tbody>
@@ -44,7 +40,7 @@
           :required="!isEditing"
         />
         <div class="form-buttons">
-          <button type="submit">{{ isEditing ? 'Cập nhật' : 'Thêm' }}</button>
+          <button type="submit" :class="{'btn-edit':isEditing}">{{ isEditing ? 'Cập nhật' : 'Thêm' }}</button>
           <button @click.prevent="resetForm">Hủy</button>
         </div>
       </form>
@@ -169,7 +165,7 @@ export default {
 .user-table td {
   padding: 12px;
   border: 1px solid #ccc;
-  text-align: left;
+  text-align: center;
 }
 .user-table th {
   background-color: #f4f4f4;
@@ -187,13 +183,29 @@ export default {
 button {
   padding: 6px 12px;
   margin-right: 8px;
-  cursor: pointer;
-  background-color: #007bff;
   color: white;
+  cursor: pointer;
   border: none;
   border-radius: 4px;
 }
-button:hover {
+.btn-add {
+  background-color: #007bff;
+  margin-bottom: 10px;
+}
+.btn-add:hover {
   background-color: #0056b3;
+}
+.btn-edit {
+  background-color: #f0cc04;
+  color: black;
+}
+.btn-edit:hover {
+  background-color: #d4b501;
+}
+.btn-delete {
+  background-color: #f50000;
+}
+.btn-delete:hover {
+  background-color: #cd0303;
 }
 </style>
